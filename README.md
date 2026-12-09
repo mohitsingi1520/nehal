@@ -1,12 +1,12 @@
-# Happy Birthday, Dr.Nehal Sarda
+# Happy Birthday, Nehal ❤️
 
 A birthday page with a clearer eye portrait, a personal wish, falling flowers/petals/stars, and colorful fireworks with confetti. The portrait uses repeating words of love, care, and admiration: **love, care, admire, adore, cherish, affection, tenderness, devotion, trust, respect, warmth, forever, beloved, together**.
 
-**Live page:** https://mohitsingi1520.github.io/dr-nehal-sarda/
+**Live page:** https://mohitsingi1520.github.io/nehal/
 
-The portrait is rendered entirely from love-word letters and their glow, with stronger color and contrast for clearer features. The reference photo is sampled on a hidden canvas to choose the letters' colors and positions. Word drawing is clipped to the portrait; empty space contains decorative flowers and stars instead of floating word rows.
+The portrait is rendered entirely from love-word letters and their glow, with stronger color and contrast for clearer features. Both eye regions receive a gentle shadow lift, higher letter opacity, and a minimum color brightness so the pupils retain detail rather than disappearing into black. The reference photo is sampled on a hidden canvas to choose the letters' colors and positions. Word drawing is clipped to the portrait; empty space contains decorative flowers and stars instead of floating word rows.
 
-The greeting reads **Happy Birthday, Dr.Nehal Sarda**, followed by a warm birthday wish. Fireworks launch automatically. Tap the page or press **Make a wish** for more colorful bursts and confetti. The eyes retain their gentle blink/gaze effects and cursor ripples.
+The greeting reads **Happy Birthday, Nehal ❤️**, followed by a warm birthday wish. Fireworks launch automatically. Tap the page or press **Make a wish** for more colorful bursts and confetti. The eyes retain their gentle blink/gaze effects and cursor ripples.
 
 The page fits portrait phones, desktop screens, and landscape phones. The portrait sits between the birthday greeting and the wish. Reduced motion makes the portrait and decorative sky still, disables fireworks, and preserves the wish button's text feedback.
 

@@ -1,6 +1,6 @@
 // This page always opens the supplied portrait; there are no editing controls.
 window.PORTRAIT_SRC = "assets/portrait.jpg?v=birthday-1";
-window.PORTRAIT_TITLE = "Dr.Nehal Sarda";
+window.PORTRAIT_TITLE = "Nehal ❤️";
 window.PORTRAIT_MESSAGE = "May your day be filled with the love you give, the joy you inspire, and a little magic just for you.";
 window.PORTRAIT_SETTINGS = {
   // These words form the portrait itself, repeating across its character rows.
@@ -15,6 +15,7 @@ window.PORTRAIT_SETTINGS = {
   ],
   face: { x: 0.51, y: 0.60, w: 0.45, h: 1.2 },
   brightness: 1.16,
+  eyeBrightness: 0.34,
   breathing: false,
   wind: { x: 1, y: -0.15 },
   body: [],

@@ -262,13 +262,22 @@
     for (const cell of cells) {
       const { lum, R, G, B } = cell;
       // High contrast: shadows thin out, skin and highlights become bright solid glyphs.
-      const n = clamp(((theme === "dark" ? lum : 1 - lum) - 0.04) / 0.92, 0, 1);
+      const baseTone = clamp(((theme === "dark" ? lum : 1 - lum) - 0.04) / 0.92, 0, 1);
+      let eyeWeight = 0;
+      for (const eye of settings.eyes || []) {
+        const u = (cell.c / cols - eye.x) / (eye.w / 2);
+        const v = (cell.r / rows - eye.y) / (eye.h / 2);
+        eyeWeight = Math.max(eyeWeight, 1 - smooth(.6, 1.5, u * u + v * v));
+      }
+      const n = clamp(baseTone + eyeWeight * (1 - baseTone) * (settings.eyeBrightness || 0), 0, 1);
+      cell.eyeBrightnessWeight = eyeWeight;
       // Dark hair still gets light strokes; edge characters get lighter so the outline dissolves.
       const ink = (0.2 + 0.8 * Math.pow(n, 0.85)) * (0.45 + 0.55 * cell.fade);
       cell.ink = ink;
       cell.ch = wordMode ? wordChar(cell.c, cell.r) :
         cell.wisp || RAMP[clamp(Math.round(ink * (RAMP.length - 1)), 0, RAMP.length - 1)];
       cell.textOpacity = wordMode ? 0.32 + 0.68 * Math.pow(ink, .78) : 1;
+      if (wordMode) cell.textOpacity += eyeWeight * Math.max(0, .94 - cell.textOpacity) * .24;
 
       // Colour: the photo's own colour, a little more saturated, at the brightness of the tone.
       const grey = (R + G + B) / 3, sat = 1.35;
@@ -282,6 +291,11 @@
         r = Math.round(r * (1 - mix) + tint[0] * mix);
         g = Math.round(g * (1 - mix) + tint[1] * mix);
         b = Math.round(b * (1 - mix) + tint[2] * mix);
+      }
+      if (wordMode) {
+        r = Math.max(r, Math.round(112 * eyeWeight));
+        g = Math.max(g, Math.round(103 * eyeWeight));
+        b = Math.max(b, Math.round(121 * eyeWeight));
       }
       cell.color = `rgb(${r},${g},${b})`;
     }
@@ -392,7 +406,7 @@
 
       let x = offsetX + cell.c * cellW;
       let y = offsetY + cell.r * cellH;
-      let glow = 0;
+      let glow = cell.eyeBrightnessWeight * .08;
 
       // Shoulders rise and fall a little with each breath.
       // Breathing moves the whole lower body: the chest rises, widens slightly and settles,
@@ -442,7 +456,7 @@
         }
         else if (cell.eye.v < lidLine + 0.35 && blink > 0.05) {
           if (!wordMode) ch = "-";
-          color = dark ? "#2a2a2a" : "#111";
+          color = wordMode && dark ? "#8c6d92" : dark ? "#2a2a2a" : "#111";
         }
       }
 
@@ -455,7 +469,7 @@
           const wave = Math.sin(d * 0.09 - t * 6);               // rings moving outward
           const push = wave * f * 4.5 * motion;                  // small, subtle movement
           x += (dx / d) * push; y += (dy / d) * push;
-          glow = Math.max(0, wave) * f * 0.6;                   // crests catch the light
+          glow = Math.max(glow, Math.max(0, wave) * f * 0.6);    // crests catch the light
         }
       }
 
