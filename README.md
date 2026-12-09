@@ -1,19 +1,22 @@
-# Dr.Nehal Sarda — A Portrait of Love
+# Happy Birthday, Dr.Nehal Sarda
 
-A dedicated, full-screen animated text portrait using the supplied eye close-up. The picture itself is drawn with repeating words of love, care, and admiration: **love, care, admire, adore, cherish, affection, tenderness, devotion, trust, respect, warmth, forever, beloved, together**. It opens directly into the portrait: no upload interface, settings panel, or export controls.
+A birthday page with a clearer eye portrait, a personal wish, falling flowers/petals/stars, and colorful fireworks with confetti. The portrait uses repeating words of love, care, and admiration: **love, care, admire, adore, cherish, affection, tenderness, devotion, trust, respect, warmth, forever, beloved, together**.
 
 **Live page:** https://mohitsingi1520.github.io/dr-nehal-sarda/
 
-The eyes blink and follow the cursor. Clicking or tapping creates a ripple. The portrait reveals from the center, with subtle camera movement, glowing words, and a drifting word backdrop. The supplied photo is framed around both eyes, with their positions calibrated in `portrait.js`. Color and opacity reproduce the photo's tones while the letters stay in their word sequences, including during blinking and gaze movement.
+The original photo is cropped more closely around both eyes and lightly sharpened and brightened. A feathered photo layer under the brighter rose/gold word lettering makes the features easier to recognize, especially on a phone. Word drawing is clipped to the portrait; empty space contains decorative flowers and stars instead of floating word rows.
 
-The page fits desktop and mobile screens and keeps both eyes visible. With reduced motion enabled in system settings, it renders a still portrait.
+The greeting reads **Happy Birthday, Dr.Nehal Sarda**, followed by a warm birthday wish. Fireworks launch automatically. Tap the page or press **Make a wish** for more colorful bursts and confetti. The eyes retain their gentle blink/gaze effects and cursor ripples.
+
+The page fits portrait phones, desktop screens, and landscape phones. The portrait sits between the birthday greeting and the wish. Reduced motion makes the portrait and decorative sky still, disables fireworks, and preserves the wish button's text feedback.
 
 ## Files
 
-- `assets/portrait.jpg`: the prepared portrait photo.
-- `portrait.js`: fixed photo path, love-word vocabulary, calibrated eye regions, and optional name/message.
-- `animated-ascii.js`: Canvas rendering, tone conversion, reveal, blinking, gaze, glow, and ripples.
-- `index.html` and `style.css`: full-screen page and optional dedication.
+- `assets/portrait.jpg`: the prepared 450 × 229 eye close-up from the supplied original photo.
+- `portrait.js`: photo path, love-word vocabulary, calibrated eyes, brightness, and birthday wish.
+- `animated-ascii.js`: clipped word rendering, feathered photo layer, reveal, blinking, gaze, glow, and ripples.
+- `celebration.js`: falling stars/flowers/petals, bounded fireworks/confetti, and wish interaction.
+- `index.html` and `style.css`: birthday greeting and responsive layout in rose and gold.
 - `.github/workflows/pages.yml`: deployment to GitHub Pages when `main` changes.
 
 To preview locally, run `python -m http.server 8000` in this folder and open http://localhost:8000. The photo is read through Canvas, so use an HTTP server rather than a file URL.
@@ -22,7 +25,9 @@ To update the portrait, replace the photo and adjust the normalized eye coordina
 
 ## Validation
 
-Checked with the actual photo in Chrome: love-word letters drawn directly into the portrait rather than numeric/symbol glyphs, full-screen rendering, calibrated eye regions, cursor/click animation, absence of editing controls, both eyes visible at a 390px mobile width, reduced-motion still rendering, and no JavaScript exceptions.
+Checked in Chrome with the actual photo: birthday greeting/name, love-word rendering, transparent portrait canvas outside the image (no background word trails), colorful celebration pixels and wish feedback, keyboard activation, 390px and 375px phones, landscape phone layout, reduced-motion still rendering, and no JavaScript exceptions.
+
+Visual direction: a birthday night in rose and gold, with the personal eye portrait as the central element. Palatino/Georgia display type, a dark plum background, warm birthday lettering, and small vector flowers/stars. Design feasibility score: 15. Effects use bounded particle counts, pause in hidden tabs, and respect reduced motion.
 
 ## Credits and license
 

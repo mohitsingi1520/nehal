@@ -2,25 +2,37 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#050505">
-  <meta name="description" content="Dr.Nehal Sarda — a portrait drawn with words of love, care, and admiration.">
-  <meta property="og:title" content="Dr.Nehal Sarda">
-  <meta property="og:description" content="A portrait drawn with words of love, care, and admiration.">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#100912">
+  <meta name="description" content="Happy Birthday, Dr.Nehal Sarda — with love, care, admiration, and a little magic.">
+  <meta property="og:title" content="Happy Birthday, Dr.Nehal Sarda">
+  <meta property="og:description" content="A birthday wish written in love, with falling flowers, stars, and colorful fireworks.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://mohitsingi1520.github.io/dr-nehal-sarda/">
   <link rel="canonical" href="https://mohitsingi1520.github.io/dr-nehal-sarda/">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23050505'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-size='42' fill='%23d6a77b'%3E@%3C/text%3E%3C/svg%3E">
-  <title>Dr.Nehal Sarda — Portrait</title>
-  <link rel="stylesheet" href="style.css">
+  <title>Happy Birthday, Dr.Nehal Sarda</title>
+  <link rel="stylesheet" href="style.css?v=birthday-1">
 </head>
 <body>
-  <main aria-label="A portrait made from words of love">
+  <main aria-label="A birthday wish for Dr.Nehal Sarda">
+    <canvas id="celebration" aria-hidden="true"></canvas>
     <canvas id="portrait" aria-label="An animated eye portrait formed by the words love, care, admire, adore, cherish, affection, tenderness, devotion, trust, respect, warmth, forever, beloved, and together"></canvas>
-    <p id="loading" role="status">Loading portrait…</p>
-    <div class="dedication"><h1 id="person-name"></h1><p id="person-message"></p></div>
+    <p id="loading" role="status">A little birthday magic…</p>
+    <header class="dedication">
+      <p class="occasion">A DAY AS LOVELY AS YOU</p>
+      <h1>Happy Birthday</h1>
+      <h2 id="person-name">Dr.Nehal Sarda</h2>
+    </header>
+    <div class="birthday-note">
+      <p id="person-message">May your day be filled with the love you give, the joy you inspire, and a little magic just for you.</p>
+      <p class="signature">With love, care &amp; admiration</p>
+      <button id="wish-button" type="button">Make a wish <span aria-hidden="true">✦</span></button>
+      <p id="wish-feedback" role="status" aria-live="polite"></p>
+    </div>
   </main>
-  <script src="portrait.js?v=nehal-sarda-1"></script>
-  <script src="animated-ascii.js?v=love-words-1"></script>
+  <script src="portrait.js?v=birthday-1"></script>
+  <script src="animated-ascii.js?v=birthday-1"></script>
+  <script src="celebration.js?v=birthday-1"></script>
 </body>
 </html>

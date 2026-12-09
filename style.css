@@ -1,11 +1,27 @@
-:root { color-scheme: dark; --background: #050505; --text: #e8dfd3; --muted: #b4a89b; }
+:root { color-scheme: dark; --night: #100912; --rose-night: #27101e; --gold: #f7d497; --rose: #f0a9bb; --text: #fff2e5; --soft: #e2bfc9; --display: 'Palatino Linotype', 'Book Antiqua', Georgia, serif; }
 * { box-sizing: border-box; }
-html, body, main { width: 100%; height: 100%; margin: 0; overflow: hidden; background: var(--background); }
+html, body { width: 100%; min-height: 100%; margin: 0; background: var(--night); }
+body { overflow: hidden; }
+main { position: relative; width: 100%; height: 100svh; min-height: 540px; overflow: hidden; background: radial-gradient(ellipse at 50% 40%, var(--rose-night), transparent 58%), var(--night); }
 [hidden] { display: none !important; }
-#portrait { position: fixed; inset: 0; display: block; width: 100%; height: 100%; touch-action: manipulation; }
-#loading { position: fixed; inset: 0; display: grid; place-items: center; margin: 0; color: var(--muted); font: 12px/1.7 Consolas, monospace; letter-spacing: .08em; pointer-events: none; }
-.dedication { position: fixed; z-index: 1; inset: auto 20px 28px; text-align: center; color: var(--text); pointer-events: none; text-shadow: 0 2px 15px var(--background); }
-.dedication h1 { margin: 0; font: normal clamp(20px, 3vw, 34px)/1.2 Cambria, Georgia, serif; letter-spacing: .05em; }
-.dedication p { margin: 8px 0 0; font: 11px/1.7 Consolas, monospace; color: var(--muted); letter-spacing: .06em; }
-.dedication h1:empty, .dedication p:empty { display: none; }
-@media(max-width:600px) { .dedication { bottom: max(22px, env(safe-area-inset-bottom)); } }
+#portrait, #celebration { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+#celebration { z-index: 0; pointer-events: none; }
+#portrait { z-index: 1; touch-action: manipulation; }
+#loading { position: absolute; z-index: 2; top: 46%; width: 100%; margin: 0; color: var(--soft); font: italic 14px var(--display); text-align: center; pointer-events: none; }
+.dedication { position: absolute; z-index: 3; top: clamp(32px, 6vh, 64px); left: 20px; right: 20px; text-align: center; color: var(--text); pointer-events: none; }
+.occasion { margin: 0 0 15px; color: var(--rose); font: 10px/1.5 Consolas, monospace; letter-spacing: .26em; }
+.dedication h1 { margin: 0; font: italic normal clamp(44px, 6vw, 78px)/1.12 var(--display); letter-spacing: -.045em; color: var(--gold); text-shadow: 0 0 40px var(--rose-night); }
+.dedication h2 { margin: 12px 0 0; font: normal clamp(24px, 3vw, 37px)/1.2 var(--display); letter-spacing: .035em; }
+.dedication::after { content: ''; display: block; margin: 20px auto 0; width: 115px; height: 1px; background: linear-gradient(90deg, transparent, var(--rose), transparent); }
+.birthday-note { position: absolute; z-index: 3; bottom: max(25px, env(safe-area-inset-bottom)); left: 20px; right: 20px; max-width: 580px; margin: auto; text-align: center; color: var(--text); pointer-events: none; }
+#person-message { margin: 0 auto 12px; max-width: 510px; color: var(--soft); font: normal clamp(14px, 1.4vw, 17px)/1.65 var(--display); }
+.signature { margin: 0 0 18px; font: 9px/1.6 Consolas, monospace; letter-spacing: .18em; text-transform: uppercase; color: var(--gold); }
+#wish-button { pointer-events: auto; display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 43px; padding: 8px 25px; border: 1px solid var(--rose); border-radius: 999px; background: var(--rose-night); color: var(--text); cursor: pointer; font: italic 15px var(--display); transition: background .2s, transform .2s; }
+#wish-button span { color: var(--gold); font-style: normal; }
+#wish-button:hover { background: var(--night); transform: translateY(-2px); }
+#wish-button:focus-visible { outline: 2px solid var(--gold); outline-offset: 5px; }
+#wish-feedback { min-height: 19px; margin: 10px 0 0; font: italic 12px/1.5 var(--display); color: var(--rose); }
+@media(max-width:600px) { .dedication { top: max(38px, env(safe-area-inset-top)); } .occasion { font-size: 8px; margin-bottom: 12px; letter-spacing: .2em; } .dedication h1 { font-size: clamp(38px, 10.8vw, 55px); } .dedication h2 { margin-top: 12px; font-size: 26px; } .dedication::after { margin-top: 18px; } .birthday-note { bottom: max(22px, env(safe-area-inset-bottom)); } #person-message { max-width: 340px; font-size: 15px; } .signature { font-size: 8px; letter-spacing: .13em; } }
+@media(max-height:650px) { main { min-height: 0; } .dedication { top: 18px; } .occasion { margin-bottom: 5px; font-size: 8px; } .dedication h1 { font-size: 35px; } .dedication h2 { margin-top: 6px; font-size: 22px; } .dedication::after { margin-top: 8px; } .birthday-note { bottom: 9px; } #person-message { font-size: 12px; margin-bottom: 5px; max-width: 460px; } .signature { margin-bottom: 8px; font-size: 7px; } #wish-button { min-height: 34px; padding: 6px 18px; font-size: 13px; } #wish-feedback { min-height: 14px; margin-top: 5px; font-size: 10px; } }
+@media(max-height:520px) and (min-width:600px) { .dedication { left: 12px; right: auto; top: 34px; width: 26%; } .dedication h1 { font-size: 32px; } .dedication h2 { font-size: 20px; } .birthday-note { left: auto; right: 18px; bottom: 30px; width: 26%; } #person-message { font-size: 12px; } .signature { font-size: 7px; } }
+@media(prefers-reduced-motion:reduce) { #wish-button { transition: none; } #wish-button:hover { transform: none; } }
