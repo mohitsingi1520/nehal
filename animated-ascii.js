@@ -7,7 +7,7 @@
  * ---------------------
  * Turns a photo into ASCII characters on a <canvas> and brings it to life in a
  * birthday scene: a camera pull-back reveal, blinking eyes that follow your
- * cursor, brighter love-word lettering, a feathered photo layer, and ripples.
+ * cursor, a portrait rendered entirely with brighter love-word letters, and ripples.
  *
  * Plain JavaScript, no libraries, no build step. MIT licensed.
  */
@@ -27,8 +27,6 @@
 
   const canvas = document.getElementById("portrait");
   const ctx = canvas.getContext("2d");
-  const softPhoto = document.createElement("canvas");
-  const softCtx = softPhoto.getContext("2d");
 
   let settings = window.PORTRAIT_SETTINGS || {};
   const loveWords = (settings.words || []).map(word => String(word).trim().toUpperCase())
@@ -270,13 +268,13 @@
       cell.ink = ink;
       cell.ch = wordMode ? wordChar(cell.c, cell.r) :
         cell.wisp || RAMP[clamp(Math.round(ink * (RAMP.length - 1)), 0, RAMP.length - 1)];
-      cell.textOpacity = wordMode ? 0.35 + 0.65 * ink : 1;
+      cell.textOpacity = wordMode ? 0.32 + 0.68 * Math.pow(ink, .78) : 1;
 
       // Colour: the photo's own colour, a little more saturated, at the brightness of the tone.
       const grey = (R + G + B) / 3, sat = 1.35;
       let r = grey + (R - grey) * sat, g = grey + (G - grey) * sat, b = grey + (B - grey) * sat;
       const m = Math.max(r, g, b, 1);
-      const value = theme === "dark" ? Math.min(255, (120 + ink * 135) * (settings.brightness || 1)) : 110 - ink * 100;
+      const value = theme === "dark" ? Math.min(255, (82 + ink * 173) * (settings.brightness || 1)) : 110 - ink * 100;
       r = clamp((r / m) * value, 0, 255) | 0; g = clamp((g / m) * value, 0, 255) | 0; b = clamp((b / m) * value, 0, 255) | 0;
       if (wordMode && n > .35) {
         const tint = [[255, 181, 199], [255, 222, 166], [224, 194, 240]][Math.floor(cell.r / 4) % 3];
@@ -357,24 +355,11 @@
     ctx.translate(-fx, -fy);
     // Keep every love-word letter inside the portrait, even during ripples.
     ctx.beginPath(); ctx.rect(offsetX, offsetY, cols * cellW, rows * cellH); ctx.clip();
-    const photoOpacity = Math.min(.8, (settings.photoOpacity || .5) + (W < 600 ? .06 : 0));
-    ctx.globalAlpha = photoOpacity * (reduceMotion ? 1 : smooth(.25, 1.8, t));
-    ctx.drawImage(softPhoto, offsetX, offsetY, cols * cellW, rows * cellH);
-    ctx.globalAlpha = 1;
 
     // Screen → portrait space (so the cursor lines up even while zoomed).
     const toWorld = (sx, sy) => [(sx - fx - driftX) / zoom + fx, (sy - fy - driftY) / zoom + fy];
     const [mx, my] = toWorld(mouse.sx, mouse.sy);
     const R = mouseRadius / zoom, pres = mouse.presence;
-
-    // Soft spotlight under the cursor.
-    if (pres > 0.01) {
-      const spot = ctx.createRadialGradient(mx, my, 0, mx, my, R * 1.3);
-      spot.addColorStop(0, dark ? `rgba(255,255,255,${0.12 * pres})` : `rgba(255,255,255,${0.5 * pres})`);
-      spot.addColorStop(1, "rgba(0,0,0,0)");
-      ctx.fillStyle = spot;
-      ctx.fillRect(mx - R * 1.3, my - R * 1.3, R * 2.6, R * 2.6);
-    }
 
     // Eyes follow the cursor (or wander when idle).
     const eyeMidX = offsetX + (eyes.length ? eyes.reduce((s, e) => s + e.cx, 0) / eyes.length : 0) * cellW;
@@ -384,26 +369,13 @@
     const targetY = wanderY + (clamp((my - eyeMidY) / 300, -1, 1) - wanderY) * pres;
     gaze.x += (targetX - gaze.x) * 0.08; gaze.y += (targetY - gaze.y) * 0.08;
     const blink = reduceMotion ? 0 : blinkAmount(t);
-    if (blink > .08) {
-      for (const eye of eyes) {
-        const lid = eye.cells[0]?.eye?.lid;
-        if (!lid) continue;
-        const cx = offsetX + eye.cx * cellW, cy = offsetY + eye.cy * cellH;
-        const rx = eye.rx * cellW, ry = eye.ry * cellH;
-        ctx.save(); ctx.beginPath(); ctx.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2); ctx.clip();
-        ctx.globalAlpha = photoOpacity;
-        ctx.fillStyle = `rgb(${lid.R},${lid.G},${lid.B})`;
-        ctx.fillRect(cx - rx, cy - ry, rx * 2, ry * 2.2 * blink);
-        ctx.restore();
-      }
-    }
     const wind = settings.wind || { x: 1, y: 0 };
     const chestX = offsetX + cols * cellW * 0.5;
 
     for (let i = ripples.length - 1; i >= 0; i--) if (t - ripples[i].t > 2.5) ripples.splice(i, 1);
     const rippleWorld = ripples.map((rp) => { const [x, y] = toWorld(rp.x, rp.y); return { x, y, age: t - rp.t }; });
 
-    ctx.font = `bold ${cellH * (wordMode ? 1 : 1.1)}px ${FONT}`;
+    ctx.font = `bold ${cellH * (wordMode ? 1.04 : 1.1)}px ${FONT}`;
     ctx.textBaseline = "top";
     let lastStyle = "";
     const glowing = [];   // characters to re-draw with a light overlay
@@ -544,23 +516,10 @@
 
   // Fixed portrait: media is supplied by the page owner before deployment.
   const loading = document.getElementById("loading");
-  function preparePhoto(img) {
-    softPhoto.width = img.naturalWidth; softPhoto.height = img.naturalHeight;
-    softCtx.drawImage(img, 0, 0);
-    softCtx.globalCompositeOperation = 'destination-in';
-    const horizontal = softCtx.createLinearGradient(0, 0, softPhoto.width, 0);
-    horizontal.addColorStop(0, 'transparent'); horizontal.addColorStop(.045, 'white'); horizontal.addColorStop(.955, 'white'); horizontal.addColorStop(1, 'transparent');
-    softCtx.fillStyle = horizontal; softCtx.fillRect(0, 0, softPhoto.width, softPhoto.height);
-    const vertical = softCtx.createLinearGradient(0, 0, 0, softPhoto.height);
-    vertical.addColorStop(0, 'transparent'); vertical.addColorStop(.08, 'white'); vertical.addColorStop(.92, 'white'); vertical.addColorStop(1, 'transparent');
-    softCtx.fillStyle = vertical; softCtx.fillRect(0, 0, softPhoto.width, softPhoto.height);
-    softCtx.globalCompositeOperation = 'source-over';
-  }
   function load(src) {
     const img = new Image();
     img.onload = () => {
       image = img;
-      preparePhoto(img);
       startTime = performance.now();
       build();
       loading.hidden = true;

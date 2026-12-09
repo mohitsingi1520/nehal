@@ -14,7 +14,6 @@ window.PORTRAIT_SETTINGS = {
     { x: 0.780, y: 0.590, w: 0.302, h: 0.240 }
   ],
   face: { x: 0.51, y: 0.60, w: 0.45, h: 1.2 },
-  photoOpacity: 0.58,
   brightness: 1.16,
   breathing: false,
   wind: { x: 1, y: -0.15 },
