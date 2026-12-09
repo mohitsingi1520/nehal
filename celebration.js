@@ -104,6 +104,13 @@
   }
   function draw() {
     ctx.clearRect(0, 0, width, height);
+    ctx.save();
+    const portrait = window.PORTRAIT_LAYOUT;
+    if (portrait) {
+      ctx.beginPath(); ctx.rect(0, 0, width, height);
+      ctx.rect(portrait.x - 6, portrait.y - 6, portrait.width + 12, portrait.height + 12);
+      ctx.clip('evenodd');
+    }
     drawFalling();
     for (const rocket of rockets) {
       const p = limit(rocket.age / rocket.life), previous = Math.max(0, p - .045);
@@ -126,6 +133,7 @@
       }
     }
     ctx.globalAlpha = 1;
+    ctx.restore();
   }
   function frame(now) {
     animation = 0;

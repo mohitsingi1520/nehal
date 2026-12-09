@@ -8,6 +8,7 @@ main { position: relative; width: 100%; height: 100svh; min-height: 540px; overf
 #celebration { z-index: 0; pointer-events: none; }
 #portrait { z-index: 1; touch-action: manipulation; }
 #loading { position: absolute; z-index: 2; top: 46%; width: 100%; margin: 0; color: var(--soft); font: italic 14px var(--display); text-align: center; pointer-events: none; }
+.portrait-hint { position: absolute; z-index: 3; left: 20px; right: 20px; margin: 0; color: var(--soft); opacity: .65; text-align: center; font: italic 11px/1.5 var(--display); pointer-events: none; }
 .dedication { position: absolute; z-index: 3; top: clamp(32px, 6vh, 64px); left: 20px; right: 20px; text-align: center; color: var(--text); pointer-events: none; }
 .occasion { margin: 0 0 15px; color: var(--rose); font: 10px/1.5 Consolas, monospace; letter-spacing: .26em; }
 .dedication h1 { margin: 0; font: italic normal clamp(44px, 6vw, 78px)/1.12 var(--display); letter-spacing: -.045em; color: var(--gold); text-shadow: 0 0 40px var(--rose-night); }

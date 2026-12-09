@@ -4,17 +4,17 @@ A birthday page with a clearer eye portrait, a personal wish, falling flowers/pe
 
 **Live page:** https://mohitsingi1520.github.io/nehal/
 
-The portrait is rendered entirely from love-word letters and their glow, with stronger color and contrast for clearer features. Both eye regions receive a gentle shadow lift, higher letter opacity, and a minimum color brightness so the pupils retain detail rather than disappearing into black. The reference photo is sampled on a hidden canvas to choose the letters' colors and positions. Word drawing is clipped to the portrait; empty space contains decorative flowers and stars instead of floating word rows.
+The portrait uses much finer, denser love-word lettering with natural color shading to preserve pupil, eyelid, and eyebrow detail. At normal size the words form the eye image; pinch/zoom in to read the individual love words. The reference photo is sampled on a hidden canvas to choose letter colors. All visible portrait details are painted as letters into cached canvases. Empty space contains decorative flowers and stars instead of floating word rows.
 
-The greeting reads **Happy Birthday, Nehal ❤️**, followed by a warm birthday wish. Fireworks launch automatically. Tap the page or press **Make a wish** for more colorful bursts and confetti. The eyes retain their gentle blink/gaze effects and cursor ripples.
+The greeting reads **Happy Birthday, Nehal ❤️**, followed by a warm birthday wish. Fireworks launch automatically. Tap the page or press **Make a wish** for more colorful bursts and confetti. The eyes retain gentle blink/gaze effects and tap feedback. Celebrations stay outside the portrait area to keep the eye details clear.
 
 The page fits portrait phones, desktop screens, and landscape phones. The portrait sits between the birthday greeting and the wish. Reduced motion makes the portrait and decorative sky still, disables fireworks, and preserves the wish button's text feedback.
 
 ## Files
 
-- `assets/portrait.jpg`: the prepared 450 × 229 eye close-up from the supplied original photo.
+- `assets/portrait.jpg`: the prepared 425 × 229 eye close-up from the supplied original photo.
 - `portrait.js`: photo path, love-word vocabulary, calibrated eyes, brightness, and birthday wish.
-- `animated-ascii.js`: word-only portrait rendering, reveal, blinking, gaze, glow, and ripples.
+- `animated-ascii.js`: high-resolution word-only letter layers, a quick reveal, blinking, gaze, and gentle tap feedback. Letter layers are cached so the whole portrait does not need to be redrawn character by character every frame.
 - `celebration.js`: falling stars/flowers/petals, bounded fireworks/confetti, and wish interaction.
 - `index.html` and `style.css`: birthday greeting and responsive layout in rose and gold.
 - `.github/workflows/pages.yml`: deployment to GitHub Pages when `main` changes.
@@ -25,9 +25,9 @@ To update the portrait, replace the photo and adjust the normalized eye coordina
 
 ## Validation
 
-Checked in Chrome: no image pixels or solid photo/eyelid fills painted into the visible portrait, birthday greeting/name, love-word rendering, transparent portrait canvas outside the letters, colorful celebration pixels and wish feedback, keyboard activation, 390px and 375px phones, landscape phone layout, reduced-motion still rendering, and no JavaScript exceptions.
+Checked in Chrome: no source-photo pixels or solid photo/eyelid fills painted into the visible portrait, love-word drawing in cached letter layers, eye movement, birthday greeting/name, transparent canvas outside the portrait, colorful celebration and wish feedback, keyboard activation, 390px and 375px phones, landscape layout, reduced-motion rendering, and no JavaScript exceptions. An area-averaged color-tone comparison confirms that the rendered eye contours closely follow the reference image.
 
-Visual direction: a birthday night in rose and gold, with the personal eye portrait as the central element. Palatino/Georgia display type, a dark plum background, warm birthday lettering, and small vector flowers/stars. Design feasibility score: 15. Effects use bounded particle counts, pause in hidden tabs, and respect reduced motion.
+Visual direction: a birthday night in rose and gold, with the personal eye portrait as the central element. Palatino/Georgia display type, fine Consolas/Menlo portrait lettering, a dark plum background, and small vector flowers/stars. Design feasibility score: 15. The renderer bounds its canvas resolution and glyph counts; effects pause in hidden tabs and respect reduced motion.
 
 ## Credits and license
 
