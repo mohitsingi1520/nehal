@@ -3,6 +3,11 @@ window.PORTRAIT_SRC = "assets/portrait.jpg";
 window.PORTRAIT_TITLE = "";
 window.PORTRAIT_MESSAGE = "";
 window.PORTRAIT_SETTINGS = {
+  // These words form the portrait itself, repeating across its character rows.
+  words: [
+    "love", "care", "admire", "adore", "cherish", "affection", "tenderness",
+    "devotion", "trust", "respect", "warmth", "forever", "beloved", "together"
+  ],
   // Coordinates are relative to the prepared eye close-up (cropped at x=144).
   eyes: [
     { x: 0.322, y: 0.606, w: 0.282, h: 0.255 },

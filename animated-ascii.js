@@ -22,7 +22,7 @@
   const SCRAMBLE = "!<>-_\\/[]{}=+*^?#%@$&01";
   const FONT = "'Courier New', ui-monospace, Menlo, monospace";
   const CHAR_ASPECT = 0.6;             // monospace glyph width ÷ height
-  const CHAR_SIZE = 8.5;               // character height in px: smaller = more detail
+  const CHAR_SIZE = 11;                // enough room to read the words forming the portrait
   const REVEAL_SECONDS = 3.4;
   const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -30,6 +30,11 @@
   const ctx = canvas.getContext("2d");
 
   let settings = window.PORTRAIT_SETTINGS || {};
+  const loveWords = (settings.words || []).map(word => String(word).trim().toUpperCase())
+    .filter(word => /^[A-Z]+$/.test(word));
+  const wordMode = loveWords.length > 0;
+  const wordLines = loveWords.map((_, start) =>
+    loveWords.slice(start).concat(loveWords.slice(0, start)).join(" ") + " ");
   let theme = "dark"; // "dark" | "paper"
   let image = null;
   let cells = [];        // every visible character of the portrait
@@ -60,6 +65,11 @@
   const hash = (a, b, c = 0) => {
     const s = Math.sin(a * 127.1 + b * 311.7 + c * 74.7) * 43758.5453;
     return s - Math.floor(s);
+  };
+  // Each row starts with a whole word. Color and opacity carry the photo's detail.
+  const wordChar = (column, row) => {
+    const line = wordLines[((Math.floor(row) % wordLines.length) + wordLines.length) % wordLines.length];
+    return line[((Math.floor(column) % line.length) + line.length) % line.length];
   };
 
   // Is point (x, y) inside the polygon [[x, y], ...]?
@@ -330,7 +340,9 @@
       // Dark hair still gets light strokes; edge characters get lighter so the outline dissolves.
       const ink = (0.2 + 0.8 * Math.pow(n, 0.85)) * (0.45 + 0.55 * cell.fade);
       cell.ink = ink;
-      cell.ch = cell.wisp || RAMP[clamp(Math.round(ink * (RAMP.length - 1)), 0, RAMP.length - 1)];
+      cell.ch = wordMode ? wordChar(cell.c, cell.r) :
+        cell.wisp || RAMP[clamp(Math.round(ink * (RAMP.length - 1)), 0, RAMP.length - 1)];
+      cell.textOpacity = wordMode ? 0.35 + 0.65 * ink : 1;
 
       // Colour: the photo's own colour, a little more saturated, at the brightness of the tone.
       const grey = (R + G + B) / 3, sat = 1.35;
@@ -452,7 +464,7 @@
     for (let i = ripples.length - 1; i >= 0; i--) if (t - ripples[i].t > 2.5) ripples.splice(i, 1);
     const rippleWorld = ripples.map((rp) => { const [x, y] = toWorld(rp.x, rp.y); return { x, y, age: t - rp.t }; });
 
-    ctx.font = `bold ${cellH * 1.1}px ${FONT}`;
+    ctx.font = `bold ${cellH * (wordMode ? 1 : 1.1)}px ${FONT}`;
     ctx.textBaseline = "top";
     let lastStyle = "";
     const glowing = [];   // characters to re-draw with a light overlay
@@ -461,10 +473,10 @@
       // Reveal: characters scramble, then settle into place.
       const p = (t - cell.delay) / 0.7;
       if (p <= 0) continue;
-      let ch = cell.ch, color = cell.color, alpha = cell.fade;
+      let ch = cell.ch, color = cell.color, alpha = cell.fade * cell.textOpacity;
       if (p < 1) {
         alpha *= p;
-        ch = SCRAMBLE[(Math.floor(t * 30 + cell.seed * 100)) % SCRAMBLE.length];
+        if (!wordMode) ch = SCRAMBLE[(Math.floor(t * 30 + cell.seed * 100)) % SCRAMBLE.length];
       }
 
       let x = offsetX + cell.c * cellW;
@@ -494,9 +506,9 @@
       // Fingers: a dark gap between them, a brighter core, and a glint that runs
       // from knuckle to fingertip, one finger after another.
       if (cell.finger !== undefined && p >= 1) {
-        if (cell.crease) { ch = ":"; alpha *= 0.5; }
+        if (cell.crease) { if (!wordMode) ch = ":"; alpha *= 0.5; }
         else {
-          if (cell.core) ch = "@";
+          if (cell.core && !wordMode) ch = "@";
           const wave = (t * 0.7 - cell.finger * 0.18) % 2.5;         // each finger a little later
           const glint = 1 - Math.abs(wave * 1.6 - cell.along) * 4;      // bright spot sliding along
           glow = Math.max(glow, cell.core ? 0.25 : 0.1, glint > 0 ? glint * 0.9 : 0);
@@ -506,10 +518,21 @@
       // Eyes: move pupils toward the gaze, close the lids when blinking.
       if (cell.eye && p >= 1) {
         const src = grid[cell.r - Math.round(gaze.y)]?.[cell.c - Math.round(gaze.x * 2)];
-        if (src && src.eye && Math.abs(cell.eye.u) < 0.85) { ch = src.ch; color = src.color; }
+        if (src && src.eye && Math.abs(cell.eye.u) < 0.85) {
+          if (!wordMode) ch = src.ch;
+          color = src.color;
+          alpha = cell.fade * src.textOpacity;
+        }
         const lidLine = -1 + 2.2 * blink;   // lid moves from top (-1) to bottom
-        if (cell.eye.v < lidLine - 0.35) { ch = cell.eye.lid.ch; color = cell.eye.lid.color; }
-        else if (cell.eye.v < lidLine + 0.35 && blink > 0.05) { ch = "-"; color = dark ? "#2a2a2a" : "#111"; }
+        if (cell.eye.v < lidLine - 0.35) {
+          if (!wordMode) ch = cell.eye.lid.ch;
+          color = cell.eye.lid.color;
+          alpha = cell.fade * cell.eye.lid.textOpacity;
+        }
+        else if (cell.eye.v < lidLine + 0.35 && blink > 0.05) {
+          if (!wordMode) ch = "-";
+          color = dark ? "#2a2a2a" : "#111";
+        }
       }
 
       // Cursor: soft water-like ripples that keep rolling outward from the pointer.
@@ -585,7 +608,9 @@
         const level = v * (0.35 + beam * 0.9);
         if (level < 0.26) continue;
         ctx.globalAlpha = fade * clamp((level - 0.26) * (dark ? 0.9 : 0.6), 0, 0.45);
-        ctx.fillText(BG_RAMP[clamp(Math.floor(level * BG_RAMP.length), 1, BG_RAMP.length - 1)], S.x + c * bg.w, S.y + r * bg.h);
+        const character = wordMode ? wordChar(c, r) :
+          BG_RAMP[clamp(Math.floor(level * BG_RAMP.length), 1, BG_RAMP.length - 1)];
+        ctx.fillText(character, S.x + c * bg.w, S.y + r * bg.h);
       }
     }
     ctx.globalAlpha = 1;
@@ -671,7 +696,8 @@
   const message = document.getElementById("person-message");
   name.textContent = window.PORTRAIT_TITLE || "";
   message.textContent = window.PORTRAIT_MESSAGE || "";
-  document.title = window.PORTRAIT_TITLE ? window.PORTRAIT_TITLE + " — Portrait" : "A Living Portrait";
+  document.title = window.PORTRAIT_TITLE ? window.PORTRAIT_TITLE + " — Portrait" :
+    wordMode ? "A Portrait of Love" : "A Living Portrait";
   build();
   if (window.PORTRAIT_SRC) load(window.PORTRAIT_SRC);
   else loading.textContent = "Portrait coming soon.";
