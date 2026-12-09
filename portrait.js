@@ -1,6 +1,6 @@
 // This page always opens the supplied portrait; there are no editing controls.
 window.PORTRAIT_SRC = "assets/portrait.jpg";
-window.PORTRAIT_TITLE = "";
+window.PORTRAIT_TITLE = "Dr.Nehal Sarda";
 window.PORTRAIT_MESSAGE = "";
 window.PORTRAIT_SETTINGS = {
   // These words form the portrait itself, repeating across its character rows.

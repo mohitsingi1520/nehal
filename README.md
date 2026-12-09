@@ -1,8 +1,8 @@
-# A Portrait of Love
+# Dr.Nehal Sarda — A Portrait of Love
 
 A dedicated, full-screen animated text portrait using the supplied eye close-up. The picture itself is drawn with repeating words of love, care, and admiration: **love, care, admire, adore, cherish, affection, tenderness, devotion, trust, respect, warmth, forever, beloved, together**. It opens directly into the portrait: no upload interface, settings panel, or export controls.
 
-**Live page:** https://mohitsingi1520.github.io/living-ascii-portrait/
+**Live page:** https://mohitsingi1520.github.io/dr-nehal-sarda/
 
 The eyes blink and follow the cursor. Clicking or tapping creates a ripple. The portrait reveals from the center, with subtle camera movement, glowing words, and a drifting word backdrop. The supplied photo is framed around both eyes, with their positions calibrated in `portrait.js`. Color and opacity reproduce the photo's tones while the letters stay in their word sequences, including during blinking and gaze movement.
 
